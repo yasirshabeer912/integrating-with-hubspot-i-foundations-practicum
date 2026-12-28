@@ -1,28 +1,75 @@
-# Welcome to the Integrating With HubSpot I: Foundations Practicum
+# Integrating With HubSpot I: Foundations — Practicum
 
-This repository is for the Integrating With HubSpot I: Foundations course. This practicum is one of two requirements for receiving your Integrating With HubSpot I: Foundations certification. You must also take the exam and receive a passing grade (at least 75%).
+A small Express + Pug app that reads and writes a **custom object** in a HubSpot
+test account through the CRM v3 API.
 
-To read the full directions, please go to the [practicum instructions](https://app.hubspot.com/academy/l/tracks/1092124/1093824/5493?language=en).
+## Custom object
 
-**Put your HubSpot developer test account custom objects URL link here:** https://app.hubspot.com/contacts/l/objects/${custom-obj-number}/views/all/list
+**Pet** (`pet`) with four custom properties:
 
-___
-## Tips:
-- Commit to your repository often. Even if you make small tweaks to your code, it’s best to be committing to your repository frequently.
-- The subject of the custom object is up to you. Feel free to get creative!
-- Please create a test account and include your private app access token in your repo.
-- Ensure you re-merge any working branches into the main branch.
-- DO NOT ADD YOUR PRIVATE APP TOKEN TO YOUR REPOSITORY. 
+| Property | Label | Type |
+|---|---|---|
+| `pet_name` | Pet Name | string (primary display property) |
+| `pet_species` | Species | string |
+| `pet_breed` | Breed | string |
+| `pet_age` | Age | number |
 
-## Pre-requisites:
-- Using [Node](https://nodejs.org/en/download) and node packages
-- Using [Express](https://expressjs.com/en/starter/installing.html)
-- Using [Axios](https://axios-http.com/docs/intro)
-- Using [Pug templating system](https://pugjs.org/api/getting-started.html)
-- Using the command line
-- Using [Git and GitHub](https://product.hubspot.com/blog/git-and-github-tutorial-for-beginners)
+The homepage table and the create/update form both use the three string
+properties: **Pet Name**, **Species** and **Breed**.
 
-## Requirements
-- All work must be your own. During the grading process we will check the revision history. Submissions that do not meet this requirement will not be considered.
-- You must have at least two new routes in your index.js file and one new pug template for the homepage.
-- You must create a developer test account and link to it in your README.md file. Submissions that do not meet this requirement will not be considered.
+## Routes
+
+| Method | Route | What it does |
+|---|---|---|
+| GET | `/` | Fetches all Pet records and renders them in a table (`views/homepage.pug`) |
+| GET | `/update-cobj` | Renders the create/update form (`views/updates.pug`). With `?id=<recordId>` it pre-fills the form for an update |
+| POST | `/update-cobj` | Creates a record (no `id`) or updates one (`id` present), then redirects to `/` |
+
+## Setup
+
+1. Install dependencies:
+
+   ```
+   npm install
+   ```
+
+2. Create a `.env` file in the project root:
+
+   ```
+   HS_SERVICE_KEY=your-token-here
+   HS_CUSTOM_OBJECT=2-274319038
+   ```
+
+   - `HS_SERVICE_KEY` — the access token for your HubSpot test account.
+   - `HS_CUSTOM_OBJECT` — the `objectTypeId` of the Pet custom object.
+
+   `.env` is listed in `.gitignore` and is never committed.
+
+3. Required scopes on the token:
+
+   - `crm.schemas.custom.read`
+   - `crm.schemas.custom.write`
+   - `crm.objects.custom.read`
+   - `crm.objects.custom.write`
+
+4. Run the app:
+
+   ```
+   npm start
+   ```
+
+   Then open <http://localhost:3000>.
+
+## Verified against a live test account
+
+Built and tested against HubSpot developer test account **248557918**.
+
+- Custom object `Pet` — `objectTypeId` **2-274319038**, fully qualified name
+  `p248557918_pet`.
+- Records were created and updated through the running app's own form, then read
+  back from the CRM v3 API to confirm they persisted (not just rendered in the
+  browser).
+
+## Repository history note
+
+Imported from the user-supplied ZIP on 2026-12-28. The archive did not contain Git metadata or intermediate snapshots. This upload is one transparent import, not a reconstruction of earlier commits. The test-account details above are from the supplied archive and were not independently verified during the import.

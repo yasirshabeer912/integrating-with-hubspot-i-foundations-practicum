@@ -1,0 +1,37 @@
+extends layout.pug
+
+block content
+  h2= record ? 'Update Pet' : 'Create a New Pet'
+  p.lead
+    | Fill out the form below to
+    |  #{record ? 'update this' : 'create a new'} pet custom object record in HubSpot.
+
+  form.cobj-form(method="POST", action="/update-cobj")
+    if record
+      input(type="hidden", name="id", value=record.id)
+
+    label(for="pet_name") Pet Name
+    input#pet_name(
+      type="text",
+      name="pet_name",
+      required,
+      value=record ? record.properties.pet_name : ''
+    )
+
+    label(for="pet_species") Species
+    input#pet_species(
+      type="text",
+      name="pet_species",
+      value=record ? record.properties.pet_species : ''
+    )
+
+    label(for="pet_breed") Breed
+    input#pet_breed(
+      type="text",
+      name="pet_breed",
+      value=record ? record.properties.pet_breed : ''
+    )
+
+    button.btn(type="submit")= record ? 'Update Pet' : 'Create Pet'
+
+  a.back(href="/") Back to all pets
