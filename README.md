@@ -3,19 +3,23 @@
 A small Express + Pug app that reads and writes a **custom object** in a HubSpot
 test account through the CRM v3 API.
 
+## Custom object list view
+
+<https://app.hubspot.com/contacts/248557918/objects/2-274319038/views/all/list>
+
 ## Custom object
 
 **Pet** (`pet`) with four custom properties:
 
 | Property | Label | Type |
 |---|---|---|
-| `pet_name` | Pet Name | string (primary display property) |
+| `name` | Name | string (primary display property) |
 | `pet_species` | Species | string |
 | `pet_breed` | Breed | string |
 | `pet_age` | Age | number |
 
 The homepage table and the create/update form both use the three string
-properties: **Pet Name**, **Species** and **Breed**.
+properties: **Name**, **Species** and **Breed**.
 
 ## Routes
 

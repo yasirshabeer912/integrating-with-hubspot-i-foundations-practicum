@@ -10,12 +10,12 @@ block content
     if record
       input(type="hidden", name="id", value=record.id)
 
-    label(for="pet_name") Pet Name
-    input#pet_name(
+    label(for="name") Name
+    input#name(
       type="text",
-      name="pet_name",
+      name="name",
       required,
-      value=record ? record.properties.pet_name : ''
+      value=record ? record.properties.name : ''
     )
 
     label(for="pet_species") Species
@@ -34,4 +34,4 @@ block content
 
     button.btn(type="submit")= record ? 'Update Pet' : 'Create Pet'
 
-  a.back(href="/") Back to all pets
+  a.back(href="/") Return to the homepage

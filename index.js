@@ -18,7 +18,7 @@ const PRIVATE_APP_ACCESS = process.env.HS_SERVICE_KEY;
 const CUSTOM_OBJECT = process.env.HS_CUSTOM_OBJECT;
 
 // The three custom properties surfaced on the homepage table and the form.
-const PROPERTIES = ['pet_name', 'pet_species', 'pet_breed'];
+const PROPERTIES = ['name', 'pet_species', 'pet_breed'];
 
 const HEADERS = {
     Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
@@ -85,7 +85,7 @@ app.post('/update-cobj', async (req, res) => {
     const recordId = req.body.id;
 
     const properties = {
-        pet_name: req.body.pet_name,
+        name: req.body.name,
         pet_species: req.body.pet_species,
         pet_breed: req.body.pet_breed
     };

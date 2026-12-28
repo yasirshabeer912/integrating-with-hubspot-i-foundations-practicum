@@ -1,0 +1,21 @@
+//- Reference template only. Provided with the practicum starter repository to
+//- show how a route passes data into a Pug view. Not used by the custom object
+//- routes in index.js.
+html
+  head
+    title= title
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    h1 Contacts
+    table.records
+      thead
+        tr
+          th First Name
+          th Last Name
+          th Email
+      tbody
+        each contact in data
+          tr
+            td= contact.properties.firstname
+            td= contact.properties.lastname
+            td= contact.properties.email

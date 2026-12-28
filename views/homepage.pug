@@ -4,23 +4,23 @@ block content
   h2 Pet Records
   p.lead Custom object records pulled live from the HubSpot CRM.
 
-  a.btn(href="/update-cobj") Create a new Pet
+  a.btn(href="/update-cobj") Add to this table
 
   if data && data.length
     table.records
       thead
         tr
-          th Pet Name
+          th Name
           th Species
           th Breed
           th Actions
       tbody
         each record in data
           tr
-            td= record.properties.pet_name
+            td= record.properties.name
             td= record.properties.pet_species
             td= record.properties.pet_breed
             td
               a(href=`/update-cobj?id=${record.id}`) Edit
   else
-    p.empty No pet records found yet. Use the button above to create one.
+    p.empty No pet records found yet. Use the link above to add one.
